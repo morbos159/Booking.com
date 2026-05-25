@@ -1,0 +1,110 @@
+/* ===================== GLOBAL STYLES ===================== */
+body { font-family: 'Inter', sans-serif; }
+.view { display: none; }
+.view.active { display: block; }
+/* Dashboard views need flex to keep sidebar + content layout intact */
+#adminView.active, #ownerView.active, #staffView.active { display: flex; flex-direction: column; min-height: 100vh; }
+#adminView.active > div, #ownerView.active > div, #staffView.active > div { display: flex; flex: 1; min-height: 0; }
+
+
+/* ===================== MODALS & OVERLAYS ===================== */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+
+/* ===================== BADGES ===================== */
+.badge-pending { background: #FFF3CD; color: #856404; }
+.badge-approved { background: #D1FAE5; color: #065F46; }
+.badge-rejected { background: #FEE2E2; color: #991B1B; }
+.badge-confirmed { background: #DBEAFE; color: #1E40AF; }
+.badge-completed { background: #D1FAE5; color: #065F46; }
+.badge-cancelled { background: #FEE2E2; color: #991B1B; }
+
+/* ===================== SIDEBAR & NAVIGATION ===================== */
+.sidebar-link { transition: background 0.15s; border-left: 3px solid transparent; }
+.sidebar-link.active { background: rgba(255,255,255,0.15); border-left: 3px solid #febb02; }
+.sidebar-link:hover { background: rgba(255,255,255,0.10); }
+
+/* ===================== ANIMATIONS ===================== */
+.animate-fade { animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===================== CARDS ===================== */
+.hotel-card { transition: box-shadow 0.2s, transform 0.2s; }
+.hotel-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.15); transform: translateY(-2px); }
+.table-row:hover { background: #f8fafc; }
+
+/* ===================== FORM ELEMENTS ===================== */
+input:focus, select:focus, textarea:focus { outline: 2px solid #0071c2; outline-offset: 1px; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #c1c9d4; border-radius: 4px; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ===================== SEARCH BAR ===================== */
+.search-field { border-right: 1px solid #febb02; }
+.search-field:last-of-type { border-right: none; }
+.bk-hero { background: #003580; }
+
+/* ===================== BADGES & LABELS ===================== */
+.genius-badge { background: #003580; color: #febb02; font-weight: 800; font-style: italic; border-radius: 4px; padding: 1px 6px; font-size: 11px; }
+.rating-box { background: #003580; color: white; border-radius: 4px 4px 4px 0; padding: 3px 8px; font-weight: 700; font-size: 13px; }
+
+/* ===================== NAVIGATION TABS ===================== */
+.nav-tab { padding: 8px 14px; border-radius: 30px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s; color: white; }
+.nav-tab:hover { background: rgba(255,255,255,0.15); }
+.nav-tab.active { background: white; color: #003580; font-weight: 600; }
+.nav-tab.active i { color: #003580; }
+.stays-tab { border: 2px solid white; }
+
+/* ===================== TEXT STYLES ===================== */
+.price-color { color: #0071c2; }
+.link-blue { color: #0071c2; cursor: pointer; }
+.link-blue:hover { color: #003580; text-decoration: underline; }
+
+/* ===================== BUTTONS ===================== */
+.btn-bk { background: #0071c2; color: white; font-weight: 700; border-radius: 4px; transition: background 0.15s, transform 0.1s; }
+.btn-bk:hover { background: #005fa3; transform: translateY(-1px); }
+.btn-gold { background: #febb02; color: #0a0a0a; font-weight: 700; border-radius: 4px; transition: background 0.15s; }
+.btn-gold:hover { background: #f0b000; }
+
+/* ===================== TAGS & CHIPS ===================== */
+.tag { display: inline-flex; align-items: center; background: #EFF6FF; color: #1d4ed8; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; margin: 2px; }
+.section-title { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; }
+
+/* ===================== SEARCH BOX ===================== */
+.search-box { background: white; border: 3px solid #febb02; border-radius: 4px; display: flex; align-items: stretch; }
+@media (max-width: 768px) {
+  .search-box { flex-direction: column; border-radius: 8px; }
+  .search-field { border-right: none; border-bottom: 1px solid #febb02; }
+  .search-field:last-of-type { border-bottom: none; }
+}
+
+/* ===================== DESTINATION CHIP ===================== */
+.dest-chip { display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+.dest-chip:hover { background: #dbeafe; }
+
+/* ===================== USER AVATAR ===================== */
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #febb02; display: flex; align-items: center; justify-content: center; color: #003580; font-weight: 800; font-size: 14px; }
+
+/* ===================== DROPDOWN MENU ===================== */
+.dropdown-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.18); border: 1px solid #e5e7eb; z-index: 200; overflow: hidden; }
+.dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 14px; color: #374151; cursor: pointer; transition: background 0.12s; }
+.dropdown-item:hover { background: #f3f4f6; }
+
+/* ===================== FOOTER ===================== */
+.bk-footer { background: #003580; }
+.footer-link { color: #93c5fd; font-size: 13px; cursor: pointer; transition: color 0.15s; }
+.footer-link:hover { color: white; text-decoration: underline; }
+
+/* ===================== CARD IMAGE WRAPPER ===================== */
+.card-img-wrap { position: relative; overflow: hidden; width: 220px; min-width: 220px; }
+@media (max-width: 640px) {
+  .card-img-wrap { width: 100%; min-width: 100%; height: 180px; }
+}
+
+/* ===================== PROFILE PAGE SIDEBAR ===================== */
+.profile-side-btn { color: #374151; transition: background 0.15s, color 0.15s; border-left: 3px solid transparent; }
+.profile-side-btn:hover { background: #f3f4f6; }
+.active-profile-side { background: #eff6ff; color: #1e40af; border-left: 3px solid #0071c2; font-weight: 700; }
